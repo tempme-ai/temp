@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For u❤️</title>
+  <meta name="description" content="A heartfelt apology from the heart, for Tulsuu." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    t min-height: 300vh;
+    font-family: 'Cormorant Garamond',
+    serif;
+    background: #0d0010;
+    overflow-x: hidden;
+    color: #fff;
+    }
+
+    /* ============================================================
+       ANIMATED BACKGROUND GRADIENT
+    ============================================================ */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       PARTICLE CANVAS
+    ============================================================ */
+    #particle-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    #hero {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    /* ============================================================
+       FLOWER
+    ============================================================ */
+    #flower-wrap {
+      position: relative;
+      width: 320px;
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 0 40px rgba(255, 120, 180, 0.5));
+      transition: transform 0.1s linear;
+    }
+
+    /* Glow ring */
+    #flower-wrap::before {
+      content: '';
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 100, 160, 0.18) 0%, transparent 70%);
+      animation: glowPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes glowPulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 0.6;
+      }
+
+      50% {
+        transform: scale(1.15);
+        opacity: 1;
+      }
+    }
+
+    /* SVG flower */
+    #flower-svg {
+      width: 260px;
+      height: 260px;
+      overflow: visible;
+    }
+
+    /* ---- STEM ---- */
+    .stem {
+      stroke: #5a9a3a;
+      stroke-width: 4;
+      stroke-linecap: round;
+      fill: none;
+      stroke-dasharray: 120;
+      stroke-dashoffset: 120;
+      animation: drawStem 1.2s ease-out 0.3s forwards;
+    }
+
+    @keyframes drawStem {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    /* ---- LEAVES ---- */
+    .leaf {
+      fill: #4a8a30;
+      transform-origin: 50% 100%;
+      opacity: 0;
+    }
+
+    .leaf-left {
+      animation: leafOpen 0.8s ease-out 1.2s forwards;
+    }
+
+    .leaf-right {
+      animation: leafOpen 0.8s ease-out 1.4s forwards;
+      transform: scaleX(-1);
+      transform-origin: 50% 100%;
+    }
+
+    @keyframes leafOpen {
+      0% {
+        opacity: 0;
+        transform: rotate(-60deg) scale(0);
+      }
+
+      100% {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+      }
+    }
+
+    /* ---- BUD / SEPALS ---- */
+    .sepal {
+      fill: #3a7a25;
+      transform-origin: 130px 200px;
+      opacity: 0;
+      animation: sepalOpen 0.7s ease-out 1.8s forwards;
+    }
+
+    @keyframes sepalOpen {
+      0% {
+        opacity: 0;
+        transform: scale(0) rotate(-30deg);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    /* ---- PETALS ---- */
+    .petal {
+      opacity: 0;
+      transform-origin: 130px 175px;
+    }
+
+    /* Individual petal open timings */
+    .petal:nth-child(1) {
+      animation: petalBloom 1.2s cubic-bezier(.34, 1.56, .64, 1) 2.2s forwards;
+    }
+
+    .petal:nth-child(2) {
+      animation: petalBloom 1.2s cubic-bezier(.34, 1.56, .64, 1) 2.4s forwards;
+    }
+
+    .petal:nth-child(3) {
+      animation: petalBloom 1.2s cubic-bezier(.34, 1.56, .64, 1) 2.6s forwards;
+    }
+
+    .petal:nth-child(4) {
+      animation: petalBloom 1.2s cubic-bezier(.34, 1.56, .64, 1) 2.8s forwards;
+    }
+
+    .petal:nth-child(5) {
+      animation: petalBloom 1.2s cubic-bezier(.34, 1.56, .64, 1) 3.0s forwards;
+    }
+
+    .petal:nth-child(6) {
+      animation: petalBloom 1.2s cubic-bezier(.34, 1.56, .64, 1) 3.2s forwards;
+    }
+
+    .petal:nth-child(7) {
+      animation: petalBloom 1.2s cubic-bezier(.34, 1.56, .64, 1) 3.4s forwards;
+    }
+
+    .petal:nth-child(8) {
+      animation: petalBloom 1.2s cubic-bezier(.34, 1.56, .64, 1) 3.6s forwards;
+    }
+
+    @keyframes petalBloom {
+      0% {
+        opacity: 0;
+        transform: scale(0.1) rotate(var(--r, 0deg));
+      }
+
+      60% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0.92;
+        transform: scale(1) rotate(var(--r, 0deg));
+      }
+    }
+
+    /* ---- CENTRE ---- */
+    .flower-centre {
+      opacity: 0;
+      animation: centreReveal 1s ease-out 4s forwards;
+    }
+
+    @keyframes centreReveal {
+      0% {
+        opacity: 0;
+        transform: scale(0);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* ============================================================
+       "FOR TULSUU" SUBTITLE
+    ============================================================ */
+    #subtitle {
+      margin-top: 28px;
+      font-size: clamp(1rem, 3vw, 1.4rem);
+      font-style: italic;
+      letter-spacing: 0.12em;
+      color: rgba(255, 200, 220, 0.0);
+      text-shadow: 0 0 20px rgba(255, 100, 160, 0.8);
+      animation: subtitleFade 1.5s ease-out 5s forwards;
+      font-weight: 300;
+    }
+
+    @keyframes subtitleFade {
+      0% {
+        opacity: 0;
+        transform: translateY(10px);
+        color: rgba(255, 200, 220, 0);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+        color: rgba(255, 200, 220, 1);
+      }
+    }
+
+    /* ============================================================
+       SCROLL INDICATOR
+    ============================================================ */
+    #scroll-hint {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: hintFade 1s ease-out 6.5s forwards;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: rgba(255, 180, 210, 0.7);
+      text-transform: uppercase;
+    }
+
+    @keyframes hintFade {
+      to {
+        opacity: 1;
+      }
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, rgba(255, 180, 210, 0.8), transparent);
+      animation: scrollLine 1.8s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      0% {
+        transform: scaleY(0);
+        transform-origin: top;
+      }
+
+      50% {
+        transform: scaleY(1);
+        transform-origin: top;
+      }
+
+      51% {
+        transform: scaleY(1);
+        transform-origin: bottom;
+      }
+
+      100% {
+        transform: scaleY(0);
+        transform-origin: bottom;
+      }
+    }
+
+    /* ============================================================
+       CONTENT SECTIONS (below sticky hero)
+    ============================================================ */
+    #content {
+      position: relative;
+      z-index: 10;
+      margin-top: 60px;
+      /* appears after hero vh */
+    }
+
+    /* ============================================================
+       SORRY SECTION
+    ============================================================ */
+    #sorry-section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 180, 210, 0.2);
+      border-radius: 32px;
+      padding: 60px 50px;
+      max-width: 720px;
+      width: 100%;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow:
+        0 8px 60px rgba(255, 80, 160, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      opacity: 0;
+      transform: translateY(60px);
+      transition: opacity 1.2s ease, transform 1.2s ease;
+    }
+
+    .glass-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .sorry-title {
+      font-size: clamp(3rem, 10vw, 6rem);
+      font-weight: 600;
+      background: linear-gradient(135deg, #ff9ac1 0%, #ffb3d4 40%, #ff6fa8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: floatText 4s ease-in-out infinite;
+      text-shadow: none;
+      filter: drop-shadow(0 0 30px rgba(255, 100, 170, 0.5));
+      line-height: 1.1;
+    }
+
+    @keyframes floatText {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    .sorry-body {
+      margin-top: 28px;
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      font-style: italic;
+      color: rgba(255, 220, 235, 0.88);
+      line-height: 1.9;
+      font-weight: 300;
+    }
+
+    .divider {
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(255, 180, 210, 0.6), transparent);
+      margin: 30px auto;
+    }
+
+    /* ============================================================
+       FINAL SECTION
+    ============================================================ */
+    #final-section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .final-text {
+      font-size: clamp(1.2rem, 3.5vw, 2rem);
+      font-style: italic;
+      font-weight: 300;
+      color: rgba(255, 220, 235, 0.9);
+      max-width: 640px;
+      line-height: 1.8;
+      letter-spacing: 0.04em;
+      animation: gentlePulse 3s ease-in-out infinite;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1.2s ease, transform 1.2s ease;
+    }
+
+    .final-text.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes gentlePulse {
+
+      0%,
+      100% {
+        text-shadow: 0 0 20px rgba(255, 120, 170, 0.4);
+      }
+
+      50% {
+        text-shadow: 0 0 40px rgba(255, 120, 170, 0.9), 0 0 80px rgba(255, 80, 140, 0.3);
+      }
+    }
+
+    .heart-icon {
+      font-size: 2.5rem;
+      display: block;
+      margin-top: 30px;
+      animation: heartBeat 1.3s ease-in-out infinite;
+    }
+
+    @keyframes heartBeat {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      14% {
+        transform: scale(1.25);
+      }
+
+      28% {
+        transform: scale(1);
+      }
+
+      42% {
+        transform: scale(1.15);
+      }
+
+      70% {
+        transform: scale(1);
+      }
+    }
+
+    /* ============================================================
+       FALLING PETALS (DOM layer)
+    ============================================================ */
+    .dom-petal {
+      position: fixed;
+      pointer-events: none;
+      z-index: 5;
+      font-size: 1.1rem;
+      animation: petalFall linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes petalFall {
+      0% {
+        transform: translateY(-40px) rotate(0deg);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 0.7;
+      }
+
+      90% {
+        opacity: 0.5;
+      }
+
+      100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 600px) {
+      #flower-wrap {
+        width: 240px;
+        height: 240px;
+      }
+
+      #flower-svg {
+        width: 200px;
+        height: 200px;
+      }
+
+      .glass-card {
+        padding: 40px 24px;
+        border-radius: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Background canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Particles canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- ===================== HERO ===================== -->
+  <section id="hero">
+    <div id="flower-wrap">
+      <svg id="flower-svg" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Petal gradient -->
+          <radialGradient id="pg1" cx="50%" cy="80%" r="70%">
+            <stop offset="0%" stop-color="#ffe0ef" />
+            <stop offset="55%" stop-color="#ff8fc0" />
+            <stop offset="100%" stop-color="#e8507a" />
+          </radialGradient>
+          <radialGradient id="pg2" cx="50%" cy="80%" r="70%">
+            <stop offset="0%" stop-color="#ffd0e8" />
+            <stop offset="55%" stop-color="#ff70b0" />
+            <stop offset="100%" stop-color="#c83060" />
+          </radialGradient>
+          <radialGradient id="pg3" cx="50%" cy="80%" r="70%">
+            <stop offset="0%" stop-color="#fff0f8" />
+            <stop offset="55%" stop-color="#ffadd4" />
+            <stop offset="100%" stop-color="#ff5090" />
+          </radialGradient>
+          <radialGradient id="centre-grad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffe066" />
+            <stop offset="60%" stop-color="#ffb830" />
+            <stop offset="100%" stop-color="#e07010" />
+          </radialGradient>
+          <filter id="petal-glow">
+            <feGaussianBlur stdDeviation="2" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Stem -->
+        <path class="stem" d="M130 210 C130 185 120 165 130 140" />
+
+        <!-- Leaves -->
+        <g class="leaf leaf-left">
+          <ellipse cx="108" cy="178" rx="22" ry="10" fill="#5aaa35" transform="rotate(-40 108 178)" />
+        </g>
+        <g class="leaf leaf-right">
+          <ellipse cx="152" cy="172" rx="22" ry="10" fill="#4a9a28" transform="rotate(40 152 172)" />
+        </g>
+
+        <!-- Sepals -->
+        <g class="sepal">
+          <path d="M130 160 C120 148 115 135 130 128 C145 135 140 148 130 160Z" fill="#4a8a28" opacity="0.85" />
+          <path d="M130 160 C118 152 112 140 120 130 C132 128 135 142 130 160Z" fill="#3a7a20" opacity="0.75" />
+          <path d="M130 160 C142 152 148 140 140 130 C128 128 125 142 130 160Z" fill="#3a7a20" opacity="0.75" />
+        </g>
+
+        <!-- 8 Petals (outer ring) -->
+        <!-- Each petal uses --r custom property for rotation -->
+        <g filter="url(#petal-glow)">
+          <!-- petal 1: 0° -->
+          <ellipse class="petal" style="--r:0deg" cx="130" cy="95" rx="18" ry="38" fill="url(#pg1)"
+            transform="rotate(0   130 160)" />
+          <!-- petal 2: 45° -->
+          <ellipse class="petal" style="--r:45deg" cx="130" cy="95" rx="18" ry="38" fill="url(#pg2)"
+            transform="rotate(45  130 160)" />
+          <!-- petal 3: 90° -->
+          <ellipse class="petal" style="--r:90deg" cx="130" cy="95" rx="18" ry="38" fill="url(#pg1)"
+            transform="rotate(90  130 160)" />
+          <!-- petal 4: 135° -->
+          <ellipse class="petal" style="--r:135deg" cx="130" cy="95" rx="18" ry="38" fill="url(#pg2)"
+            transform="rotate(135 130 160)" />
+          <!-- petal 5: 180° -->
+          <ellipse class="petal" style="--r:180deg" cx="130" cy="95" rx="18" ry="38" fill="url(#pg3)"
+            transform="rotate(180 130 160)" />
+          <!-- petal 6: 225° -->
+          <ellipse class="petal" style="--r:225deg" cx="130" cy="95" rx="18" ry="38" fill="url(#pg1)"
+            transform="rotate(225 130 160)" />
+          <!-- petal 7: 270° -->
+          <ellipse class="petal" style="--r:270deg" cx="130" cy="95" rx="18" ry="38" fill="url(#pg2)"
+            transform="rotate(270 130 160)" />
+          <!-- petal 8: 315° -->
+          <ellipse class="petal" style="--r:315deg" cx="130" cy="95" rx="18" ry="38" fill="url(#pg3)"
+            transform="rotate(315 130 160)" />
+        </g>
+
+        <!-- Inner petals (smaller, different timing) -->
+        <g filter="url(#petal-glow)">
+          <ellipse class="petal" style="--r:22deg" cx="130" cy="106" rx="13" ry="28" fill="url(#pg3)"
+            transform="rotate(22  130 160)" opacity="0.85" />
+          <ellipse class="petal" style="--r:67deg" cx="130" cy="106" rx="13" ry="28" fill="url(#pg1)"
+            transform="rotate(67  130 160)" opacity="0.85" />
+          <ellipse class="petal" style="--r:112deg" cx="130" cy="106" rx="13" ry="28" fill="url(#pg2)"
+            transform="rotate(112 130 160)" opacity="0.85" />
+          <ellipse class="petal" style="--r:157deg" cx="130" cy="106" rx="13" ry="28" fill="url(#pg3)"
+            transform="rotate(157 130 160)" opacity="0.85" />
+          <ellipse class="petal" style="--r:202deg" cx="130" cy="106" rx="13" ry="28" fill="url(#pg1)"
+            transform="rotate(202 130 160)" opacity="0.85" />
+          <ellipse class="petal" style="--r:247deg" cx="130" cy="106" rx="13" ry="28" fill="url(#pg2)"
+            transform="rotate(247 130 160)" opacity="0.85" />
+          <ellipse class="petal" style="--r:292deg" cx="130" cy="106" rx="13" ry="28" fill="url(#pg3)"
+            transform="rotate(292 130 160)" opacity="0.85" />
+          <ellipse class="petal" style="--r:337deg" cx="130" cy="106" rx="13" ry="28" fill="url(#pg1)"
+            transform="rotate(337 130 160)" opacity="0.85" />
+        </g>
+
+        <!-- Centre -->
+        <g class="flower-centre">
+          <circle cx="130" cy="160" r="20" fill="url(#centre-grad)" />
+          <circle cx="130" cy="160" r="13" fill="#ffe880" opacity="0.7" />
+          <!-- Stamens dots -->
+          <circle cx="130" cy="148" r="3" fill="#e06010" />
+          <circle cx="140" cy="153" r="2.5" fill="#e06010" />
+          <circle cx="142" cy="163" r="2.5" fill="#d05010" />
+          <circle cx="136" cy="171" r="2.5" fill="#e06010" />
+          <circle cx="124" cy="171" r="2.5" fill="#d05010" />
+          <circle cx="118" cy="163" r="2.5" fill="#e06010" />
+          <circle cx="120" cy="153" r="2.5" fill="#d05010" />
+          <circle cx="130" cy="160" r="5" fill="#fff8a0" opacity="0.9" />
+        </g>
+      </svg>
+    </div>
+
+    <p id="subtitle">For Tulsuu ❤️</p>
+
+    <div id="scroll-hint">
+      Scroll down
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTENT ===================== -->
+  <div id="content">
+
+    <!-- Sorry Section -->
+    <section id="sorry-section">
+      <div class="glass-card" id="sorry-card">
+        <h1 class="sorry-title">Sorry Tulsuu 💐</h1>
+        <div class="divider"></div>
+        <p class="sorry-body">
+          i did this because <br />
+          I m really sorry for what i did.<br />
+          I'm truly sorry from the deepest corner<br />
+          of my heart, for everything.<br /><br />
+          You deserve the best things, all the<br />
+          kindness, and every beautiful thing<br />
+          because ur the most beautiful. ✨
+        </p>
+      </div>
+    </section>
+
+    <!-- Final Section -->
+    <section id="final-section">
+      <p class="final-text" id="final-text">
+        "Every flower blooms again,<br />just like I hope your smile does."
+      </p>
+      <span class="heart-icon" id="heart-icon" style="opacity:0;transition:opacity 1.2s ease 0.4s;">❤️</span>
+    </section>
+
+  </div>
+
+  <script>
+    /* ============================================================
+       BACKGROUND GRADIENT CANVAS
+    ============================================================ */
+    (function () {
+      const canvas = document.getElementById('bg-canvas');
+      const ctx = canvas.getContext('2d');
+      let W, H, t = 0;
+
+      function resize() {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      }
+
+      function lerp(a, b, n) { return a + (b - a) * n; }
+
+      function drawBg() {
+        t += 0.004;
+        const sin = Math.sin;
+        const cos = Math.cos;
+
+        // Moving orbs
+        const orbs = [
+          { x: 0.3 + 0.15 * sin(t * 0.7), y: 0.25 + 0.12 * cos(t * 0.5), r: 0.55, color: 'rgba(120,20,80,0.55)' },
+          { x: 0.7 + 0.12 * cos(t * 0.6), y: 0.6 + 0.15 * sin(t * 0.4), r: 0.50, color: 'rgba(80,0,120,0.50)' },
+          { x: 0.15 + 0.1 * sin(t * 0.9), y: 0.75 + 0.1 * cos(t * 0.8), r: 0.40, color: 'rgba(160,30,100,0.35)' },
+          { x: 0.82 + 0.08 * cos(t), y: 0.2 + 0.08 * sin(t * 1.1), r: 0.35, color: 'rgba(60,0,90,0.40)' },
+        ];
+
+        ctx.clearRect(0, 0, W, H);
+
+        // Base
+        const base = ctx.createLinearGradient(0, 0, 0, H);
+        base.addColorStop(0, '#0d0010');
+        base.addColorStop(0.5, '#1a0020');
+        base.addColorStop(1, '#0a000d');
+        ctx.fillStyle = base;
+        ctx.fillRect(0, 0, W, H);
+
+        // Orbs
+        orbs.forEach(o => {
+          const g = ctx.createRadialGradient(o.x * W, o.y * H, 0, o.x * W, o.y * H, o.r * W);
+          g.addColorStop(0, o.color);
+          g.addColorStop(1, 'transparent');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, W, H);
+        });
+
+        requestAnimationFrame(drawBg);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      drawBg();
+    })();
+
+    /* ============================================================
+       PARTICLE CANVAS (sparkles, hearts, petals)
+    ============================================================ */
+    (function () {
+      const canvas = document.getElementById('particle-canvas');
+      const ctx = canvas.getContext('2d');
+      let W, H;
+      let scrollY = 0;
+
+      function resize() {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      window.addEventListener('scroll', () => { scrollY = window.scrollY; });
+
+      /* ---------- SPARKLE PARTICLES ---------- */
+      class Sparkle {
+        constructor() { this.reset(true); }
+        reset(initial) {
+          this.x = Math.random() * W;
+          this.y = initial ? Math.random() * H : H + 10;
+          this.size = Math.random() * 2.5 + 0.5;
+          this.speed = Math.random() * 0.4 + 0.15;
+          this.alpha = 0;
+          this.maxAlpha = Math.random() * 0.8 + 0.2;
+          this.fadeIn = true;
+          this.twinkle = Math.random() * Math.PI * 2;
+          this.twinkleSpeed = Math.random() * 0.04 + 0.01;
+          this.drift = (Math.random() - 0.5) * 0.3;
+        }
+        update() {
+          this.y -= this.speed;
+          this.x += this.drift;
+          this.twinkle += this.twinkleSpeed;
+          const t = Math.sin(this.twinkle);
+          this.currentAlpha = this.maxAlpha * (0.5 + 0.5 * t);
+          if (this.y < -10) this.reset(false);
+        }
+        draw() {
+          ctx.save();
+          ctx.globalAlpha = this.currentAlpha;
+          ctx.fillStyle = '#fff8f0';
+          ctx.shadowColor = '#ffb8d8';
+          ctx.shadowBlur = 6;
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      /* ---------- FLOATING HEARTS ---------- */
+      class Heart {
+        constructor() { this.reset(true); }
+        reset(initial) {
+          this.x = Math.random() * W;
+          this.y = initial ? Math.random() * H : H + 30;
+          this.size = Math.random() * 10 + 6;
+          this.speed = Math.random() * 0.5 + 0.2;
+          this.alpha = 0;
+          this.drift = (Math.random() - 0.5) * 0.6;
+          this.rot = (Math.random() - 0.5) * 0.05;
+          this.angle = 0;
+          this.delay = Math.random() * 200;
+        }
+        update() {
+          if (this.delay > 0) { this.delay--; return; }
+          this.y -= this.speed;
+          this.x += this.drift + 0.3 * Math.sin(this.y * 0.02);
+          this.alpha = Math.min(this.alpha + 0.005, 0.55);
+          if (this.y < -40) this.reset(false);
+        }
+        drawHeart(cx, cy, size) {
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - size * 0.25);
+          ctx.bezierCurveTo(cx, cy - size * 0.65, cx + size * 0.5, cy - size * 0.65, cx + size * 0.5, cy - size * 0.25);
+          ctx.bezierCurveTo(cx + size * 0.5, cy + size * 0.05, cx, cy + size * 0.45, cx, cy + size * 0.7);
+          ctx.bezierCurveTo(cx, cy + size * 0.45, cx - size * 0.5, cy + size * 0.05, cx - size * 0.5, cy - size * 0.25);
+          ctx.bezierCurveTo(cx - size * 0.5, cy - size * 0.65, cx, cy - size * 0.65, cx, cy - size * 0.25);
+          ctx.closePath();
+        }
+        draw() {
+          if (this.delay > 0) return;
+          ctx.save();
+          ctx.globalAlpha = this.alpha;
+          ctx.fillStyle = `hsl(${340 + Math.random() * 30}, 90%, 75%)`;
+          ctx.shadowColor = '#ff80b0';
+          ctx.shadowBlur = 8;
+          this.drawHeart(this.x, this.y, this.size);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      /* ---------- FALLING PETALS (canvas) ---------- */
+      class Petal {
+        constructor() { this.reset(true); }
+        reset(initial) {
+          this.x = Math.random() * W;
+          this.y = initial ? Math.random() * H : -30;
+          this.size = Math.random() * 14 + 6;
+          this.speedY = Math.random() * 1.2 + 0.4;
+          this.speedX = (Math.random() - 0.5) * 1.2;
+          this.rot = Math.random() * Math.PI * 2;
+          this.rotSpeed = (Math.random() - 0.5) * 0.05;
+          this.alpha = Math.random() * 0.5 + 0.2;
+          this.hue = 330 + Math.random() * 40;
+        }
+        update(scrollDelta) {
+          this.y += this.speedY + scrollDelta * 0.5;
+          this.x += this.speedX + Math.sin(this.y * 0.01) * 0.5;
+          this.rot += this.rotSpeed;
+          if (this.y > H + 40) this.reset(false);
+        }
+        draw() {
+          ctx.save();
+          ctx.globalAlpha = this.alpha;
+          ctx.translate(this.x, this.y);
+          ctx.rotate(this.rot);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, this.size * 0.38, this.size * 0.68, 0, 0, Math.PI * 2);
+          const g = ctx.createRadialGradient(0, -this.size * 0.2, 0, 0, 0, this.size);
+          g.addColorStop(0, `hsla(${this.hue}, 90%, 85%, 1)`);
+          g.addColorStop(1, `hsla(${this.hue}, 80%, 65%, 0.4)`);
+          ctx.fillStyle = g;
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      /* ---------- INIT ---------- */
+      const sparkles = Array.from({ length: 80 }, () => new Sparkle());
+      const hearts = Array.from({ length: 18 }, () => new Heart());
+      const petals = Array.from({ length: 20 }, () => new Petal());
+
+      let prevScrollY = 0;
+      let petalActive = false;
+
+      window.addEventListener('scroll', () => {
+        const sy = window.scrollY;
+        if (sy > 100) petalActive = true;
+        prevScrollY = sy;
+      });
+
+      function loop() {
+        ctx.clearRect(0, 0, W, H);
+
+        const scrollDelta = petalActive ? (window.scrollY - prevScrollY + 2) * 0.1 : 0;
+
+        sparkles.forEach(s => { s.update(); s.draw(); });
+        hearts.forEach(h => { h.update(); h.draw(); });
+        if (petalActive) {
+          petals.forEach(p => { p.update(scrollDelta); p.draw(); });
+        }
+
+        requestAnimationFrame(loop);
+      }
+      loop();
+    })();
+
+    /* ============================================================
+       SCROLL REVEAL
+    ============================================================ */
+    const sorryCard = document.getElementById('sorry-card');
+    const finalText = document.getElementById('final-text');
+    const heartIcon = document.getElementById('heart-icon');
+
+    function onScroll() {
+      const sy = window.scrollY;
+      const vH = window.innerHeight;
+
+      // Sorry card
+      const sorryTop = document.getElementById('sorry-section').getBoundingClientRect().top;
+      if (sorryTop < vH * 0.75) sorryCard.classList.add('visible');
+
+      // Final text
+      const finalTop = document.getElementById('final-section').getBoundingClientRect().top;
+      if (finalTop < vH * 0.75) {
+        finalText.classList.add('visible');
+        heartIcon.style.opacity = '1';
+      }
+
+      // Parallax on flower
+      const flowerWrap = document.getElementById('flower-wrap');
+      const parallax = sy * 0.15;
+      flowerWrap.style.transform = `translateY(${parallax}px) scale(${Math.max(0.75, 1 - sy * 0.0003)})`;
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    /* ============================================================
+       FLOWER PARALLAX OPACITY FADE
+    ============================================================ */
+    window.addEventListener('scroll', () => {
+      const wrap = document.getElementById('flower-wrap');
+      const sub = document.getElementById('subtitle');
+      const fade = Math.max(0, 1 - window.scrollY / (window.innerHeight * 0.6));
+      wrap.style.opacity = fade;
+      sub.style.opacity = fade * (sub.style.opacity > 0 ? 1 : 0); // respect subtitle animation
+    }, { passive: true });
+  </script>
+</body>
+
+</html>
